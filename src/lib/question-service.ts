@@ -1,21 +1,34 @@
 import { db } from '@/db';
 import { sentences, type Difficulty } from '@/db/schema';
-import { eq, sql } from 'drizzle-orm';
+import { eq, sql, inArray } from 'drizzle-orm';
 import { z } from 'zod';
 
 // ============================================================================
 // TYPES
 // ============================================================================
 
+export type GameLevel = 'easy' | 'medium' | 'hard' | 'intermediate' | 'expert';
+
 export interface Question {
+    id: number;
     sentence: string;
     correctLanguage: string;
 }
 
 const N8nResponseSchema = z.object({
+    id: z.number().optional(),
     sentence: z.string(),
     correctLanguage: z.string(),
 });
+
+// Game level to difficulty mapping
+const GAME_LEVEL_DIFFICULTIES: Record<GameLevel, Difficulty[]> = {
+    easy: ['easy'],
+    medium: ['medium'],
+    hard: ['hard'],
+    intermediate: ['easy', 'medium'],  // Mix of easy and medium
+    expert: ['easy', 'medium', 'hard'], // All difficulties
+};
 
 // ============================================================================
 // QUESTION SERVICE
@@ -28,54 +41,146 @@ export class QuestionService {
     private static CACHE_TTL = 60000; // 1 minute cache
 
     /**
-     * Get a question based on the configured source (local DB or n8n webhook)
+     * Get a question based on game level (supports mixed difficulties)
+     * @param gameLevel - The game level (easy, medium, hard, intermediate, expert)
+     * @param excludedLanguages - Array of language codes to exclude
      */
-    static async getQuestion(difficulty: Difficulty): Promise<Question> {
+    static async getQuestionByGameLevel(gameLevel: GameLevel, excludedLanguages: string[] = [], excludedSentenceIds: number[] = []): Promise<Question> {
+        const source = process.env.QUESTION_SOURCE || 'local';
+        const difficulties = GAME_LEVEL_DIFFICULTIES[gameLevel];
+
+        if (source === 'n8n') {
+            // For n8n, pick a random difficulty from the allowed ones
+            const randomDifficulty = difficulties[Math.floor(Math.random() * difficulties.length)];
+            return this.fetchFromN8n(randomDifficulty);
+        }
+
+        return this.fetchFromLocalMultiDifficulty(difficulties, excludedLanguages, excludedSentenceIds);
+    }
+
+    /**
+     * Get a question based on the configured source (local DB or n8n webhook)
+     * @param difficulty - The difficulty level
+     * @param excludedLanguages - Array of language codes to exclude (already used in session)
+     */
+    static async getQuestion(difficulty: Difficulty, excludedLanguages: string[] = [], excludedSentenceIds: number[] = []): Promise<Question> {
         const source = process.env.QUESTION_SOURCE || 'local';
 
         if (source === 'n8n') {
             return this.fetchFromN8n(difficulty);
         }
 
-        return this.fetchFromLocal(difficulty);
+        return this.fetchFromLocal(difficulty, excludedLanguages, excludedSentenceIds);
     }
 
     /**
-     * Fetch a random sentence from local database matching difficulty
-     * Optimized: Uses offset-based random selection instead of ORDER BY RANDOM()
+     * Fetch a random sentence from local database matching multiple difficulties
+     * @param difficulties - Array of difficulty levels to include
+     * @param excludedLanguages - Array of language codes to exclude
+     * @param excludedSentenceIds - Array of sentence IDs to exclude from previous games / rounds
      */
-    private static async fetchFromLocal(difficulty: Difficulty): Promise<Question> {
-        // Get count (cached)
-        const count = await this.getSentenceCount(difficulty);
-
-        if (count === 0) {
-            throw new Error(
-                `No sentences found for difficulty: ${difficulty}. Please add sentences to the database.`
-            );
-        }
-
-        // Generate random offset - much faster than ORDER BY RANDOM()
-        const randomOffset = Math.floor(Math.random() * count);
-
-        const result = await db
+    private static async fetchFromLocalMultiDifficulty(difficulties: Difficulty[], excludedLanguages: string[] = [], excludedSentenceIds: number[] = []): Promise<Question> {
+        // Fetch all sentences matching any of the difficulties
+        const availableSentences = await db
             .select({
+                id: sentences.id,
                 content: sentences.content,
                 languageCode: sentences.languageCode,
             })
             .from(sentences)
-            .where(eq(sentences.difficulty, difficulty))
-            .limit(1)
-            .offset(randomOffset);
+            .where(inArray(sentences.difficulty, difficulties));
 
-        if (result.length === 0) {
-            // Fallback: cache might be stale
-            this.sentenceCountCache.delete(difficulty);
-            throw new Error(`No sentences found for difficulty: ${difficulty}.`);
+        if (availableSentences.length === 0) {
+            throw new Error(
+                `No sentences found for difficulties: ${difficulties.join(', ')}. Please add sentences to the database.`
+            );
         }
 
+        let filteredSentences = availableSentences;
+        // Filter out excluded sentences
+        if (excludedSentenceIds.length > 0) {
+            filteredSentences = filteredSentences.filter(s => !excludedSentenceIds.includes(s.id));
+        }
+
+        // Filter out excluded languages
+        if (excludedLanguages.length > 0) {
+            filteredSentences = filteredSentences.filter((s) => !excludedLanguages.includes(s.languageCode));
+        }
+
+        // If all sentences matching diff and language restrictions are used
+        if (filteredSentences.length === 0) {
+            // First try resetting language exclusions, but keeping sentence exclusions
+            console.log('Language pool exhausted, keeping sentence exclusions but ignoring language exclusions');
+            filteredSentences = availableSentences.filter(s => !excludedSentenceIds.includes(s.id));
+
+            if (filteredSentences.length === 0) {
+                 // Even sentence exclusions exhausted the pool
+                 console.log('Sentence pool also exhausted, picking fully random fallback');
+                 filteredSentences = availableSentences;
+            }
+        }
+
+        // Pick random sentence
+        const randomIndex = Math.floor(Math.random() * filteredSentences.length);
+        const selected = filteredSentences[randomIndex];
+
         return {
-            sentence: result[0].content,
-            correctLanguage: result[0].languageCode,
+            id: selected.id,
+            sentence: selected.content,
+            correctLanguage: selected.languageCode,
+        };
+    }
+
+    /**
+     * Fetch a random sentence from local database matching difficulty
+     * Excludes languages that have already been used in the current session
+     * @param difficulty - The difficulty level
+     * @param excludedLanguages - Array of language codes to exclude
+     * @param excludedSentenceIds - Array of sentence IDs to exclude
+     */
+    private static async fetchFromLocal(difficulty: Difficulty, excludedLanguages: string[] = [], excludedSentenceIds: number[] = []): Promise<Question> {
+        // We will just do a load into memory for excluded lists to keep semantic simpler 
+        // similar to fetchFromLocalMultiDifficulty
+        const availableSentences = await db
+            .select({
+                id: sentences.id,
+                content: sentences.content,
+                languageCode: sentences.languageCode,
+            })
+            .from(sentences)
+            .where(eq(sentences.difficulty, difficulty));
+
+        if (availableSentences.length === 0) {
+             throw new Error(`No sentences found for difficulty: ${difficulty}.`);
+        }
+
+        let filteredSentences = availableSentences;
+        
+        if (excludedSentenceIds.length > 0) {
+            filteredSentences = filteredSentences.filter(s => !excludedSentenceIds.includes(s.id));
+        }
+
+        if (excludedLanguages.length > 0) {
+            filteredSentences = filteredSentences.filter(s => !excludedLanguages.includes(s.languageCode));
+        }
+
+        if (filteredSentences.length === 0) {
+            console.log('Filters exhausted pool, discarding language constraints');
+            filteredSentences = availableSentences.filter(s => !excludedSentenceIds.includes(s.id));
+
+            if (filteredSentences.length === 0) {
+                console.log('Filters exhausted completely, resetting all constraints');
+                filteredSentences = availableSentences;
+            }
+        }
+
+        const randomIndex = Math.floor(Math.random() * filteredSentences.length);
+        const selected = filteredSentences[randomIndex];
+
+        return {
+            id: selected.id,
+            sentence: selected.content,
+            correctLanguage: selected.languageCode,
         };
     }
 

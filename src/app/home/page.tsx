@@ -1,6 +1,6 @@
 'use client';
 
-import { useSession } from 'next-auth/react';
+import { useSession, signOut } from 'next-auth/react';
 import { useEffect, useState } from 'react';
 import { Logo } from '@/components/Logo';
 import { SidebarBackground } from '@/components/SidebarBackground';
@@ -49,11 +49,13 @@ export default function HomePage() {
 
                     {/* User Profile in Sidebar */}
                     <div className="relative z-10 w-full px-6 pb-4">
-                        <div className="bg-white/95 backdrop-blur-sm border-4 border-white rounded-3xl p-4 flex flex-col items-center gap-3 shadow-xl">
+                        <div 
+                            className="block bg-white/95 backdrop-blur-sm border-4 border-white rounded-3xl p-4 shadow-xl transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 hover:border-[#8BC34A] group"
+                        >
                             {isLoggedIn ? (
-                                <>
+                                <div className="flex flex-col items-center w-full">
                                     {/* Logged-in user avatar */}
-                                    <div className="w-20 h-20 bg-white rounded-full border-4 border-[#8BC34A] overflow-hidden shadow-lg">
+                                    <div className="w-20 h-20 bg-white rounded-full border-4 border-[#8BC34A] overflow-hidden shadow-lg group-hover:border-[#6B8E23] group-hover:scale-105 transition-all duration-300">
                                         {session.user.image ? (
                                             <img
                                                 src={session.user.image}
@@ -73,14 +75,14 @@ export default function HomePage() {
                                             {session.user.name || session.user.email?.split('@')[0] || 'User'}
                                         </span>
                                         <span className="text-sm text-[#4F6F2F] font-semibold mb-2">
-                                            Level {userLevel}
+                                            Poziom {userLevel}
                                         </span>
 
                                         {/* Progress Bar */}
                                         <div className="w-full mt-2">
                                             <div className="flex justify-between text-xs text-[#4F6F2F] mb-1 font-semibold">
-                                                <span>{currentXP} XP</span>
-                                                <span>{xpForNextLevel} XP</span>
+                                                <span>{currentXP} EXP</span>
+                                                <span>{xpForNextLevel} EXP</span>
                                             </div>
                                             <div className="w-full bg-gray-200 rounded-full h-3 overflow-hidden border-2 border-[#4F6F2F]">
                                                 <div
@@ -88,16 +90,32 @@ export default function HomePage() {
                                                     style={{ width: `${progressPercentage}%` }}
                                                 />
                                             </div>
-                                            <p className="text-xs text-center text-[#4F6F2F] mt-1 font-medium">
-                                                {xpForNextLevel - currentXP} XP to Level {userLevel + 1}
+                                            <p className="text-xs text-center text-[#4F6F2F] mt-1 font-medium group-hover:text-[#2d3e1b] transition-colors">
+                                                {xpForNextLevel - currentXP} EXP do poziomu {userLevel + 1}
                                             </p>
                                         </div>
+
+                                        {/* Action Buttons */}
+                                        <div className="w-full mt-4 flex flex-col gap-2">
+                                            <Link 
+                                                href="/profile"
+                                                className="w-full py-2 bg-[#4F6F2F] text-white rounded-xl font-bold text-center border-2 border-[#2d3e1b] hover:bg-[#3A5220] transition-colors"
+                                            >
+                                                Profil
+                                            </Link>
+                                            <button 
+                                                onClick={() => signOut({ callbackUrl: '/' })}
+                                                className="w-full py-2 bg-gray-100 text-gray-600 rounded-xl font-bold text-center border-2 border-gray-300 hover:bg-gray-200 transition-colors"
+                                            >
+                                                Wyloguj
+                                            </button>
+                                        </div>
                                     </div>
-                                </>
+                                </div>
                             ) : (
-                                <>
+                                <Link href="/login" className="flex flex-col items-center w-full gap-3 cursor-pointer">
                                     {/* Guest avatar */}
-                                    <div className="w-20 h-20 bg-gray-200 rounded-full border-4 border-gray-300 flex items-center justify-center shadow-lg overflow-hidden">
+                                    <div className="w-20 h-20 bg-gray-200 rounded-full border-4 border-gray-300 flex items-center justify-center shadow-lg overflow-hidden group-hover:scale-105 transition-all duration-300">
                                         <svg className="w-16 h-16 text-gray-400 mt-4" viewBox="0 0 24 24" fill="currentColor">
                                             <circle cx="12" cy="8" r="4" />
                                             <path d="M12 14c-6 0-8 3-8 6v2h16v-2c0-3-2-6-8-6z" />
@@ -105,14 +123,11 @@ export default function HomePage() {
                                     </div>
                                     <div className="flex flex-col items-center w-full">
                                         <span className="font-bold text-[#2d3e1b] text-lg">Guest</span>
-                                        <Link
-                                            href="/login"
-                                            className="text-xs text-center text-[#4F6F2F] mt-2 opacity-80 hover:opacity-100 hover:underline transition-opacity"
-                                        >
+                                        <span className="text-xs text-center text-[#4F6F2F] mt-2 opacity-80 group-hover:opacity-100 transition-opacity">
                                             Zaloguj się żeby odkryć więcej
-                                        </Link>
+                                        </span>
                                     </div>
-                                </>
+                                </Link>
                             )}
                         </div>
                     </div>
@@ -154,51 +169,78 @@ export default function HomePage() {
                     {/* Page Title */}
                     <div className="text-center mb-12">
                         <h1 className="text-4xl md:text-5xl font-bold text-[#2d3e1b] mb-3">
-                            Choose Your Game Mode
+                            Wybierz tryb gry
                         </h1>
-                        <p className="text-lg text-[#4F6F2F]">Test your language knowledge</p>
+                        <p className="text-lg text-[#4F6F2F]">Testuj swoją znajomość języków</p>
                     </div>
 
                     {/* Game Modes Grid */}
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto w-full">
-                        {/* Classic Mode Card */}
+                        {/* Noob Mode Card */}
                         <Link
-                            href="/game"
-                            className="bg-white border-4 border-[#8BC34A] rounded-3xl p-8 flex flex-col items-center gap-6 hover:scale-105 hover:shadow-2xl transition-all duration-300 shadow-lg group"
+                            href="/game?level=easy"
+                            className="bg-white border-4 border-[#8BC34A] rounded-3xl p-8 flex flex-col items-center gap-6 hover:scale-105 hover:shadow-2xl transition-all duration-300 shadow-lg group overflow-hidden"
                         >
-                            <div className="w-60 h-60 flex items-center justify-center">
+                            <div className="w-60 h-60 flex items-center justify-center overflow-hidden">
                                 <img
-                                    src="/cba5a9e1-a9ed-4ab5-b530-a12a2a7511fb.png"
-                                    alt="Classic Mode"
-                                    className="w-full h-full object-contain transform group-hover:scale-110 transition-transform duration-300"
+                                    src="/noob.jpg"
+                                    alt="Noob Mode"
+                                    className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-300"
                                 />
                             </div>
-                            <h3 className="text-[#8BC34A] font-bold text-2xl group-hover:text-[#6B8E23] transition-colors">
-                                Classic
-                            </h3>
+                            <div className="flex flex-col items-center gap-2">
+                                <h3 className="text-[#8BC34A] font-bold text-2xl group-hover:text-[#6B8E23] transition-colors">
+                                    Noob
+                                </h3>
+                                <p className="text-sm text-center text-gray-600 font-medium">
+                                    Podstawowe zdanka. Dobre na rozgrzewkę.
+                                </p>
+                            </div>
                         </Link>
 
-                        {/* Coming Soon Mode 1 */}
-                        <div className="bg-white border-4 border-gray-300 rounded-3xl p-8 flex flex-col items-center gap-6 shadow-lg opacity-60 cursor-not-allowed">
-                            <div className="w-32 h-32 bg-gray-100 rounded-full flex items-center justify-center border-4 border-gray-200">
-                                <span className="text-7xl text-gray-400">?</span>
+                        {/* Intermediate Mode */}
+                        <Link
+                            href="/game?level=intermediate"
+                            className="bg-white border-4 border-amber-400 rounded-3xl p-8 flex flex-col items-center gap-6 hover:scale-105 hover:shadow-2xl transition-all duration-300 shadow-lg group overflow-hidden"
+                        >
+                            <div className="w-60 h-60 flex items-center justify-center overflow-hidden rounded-2xl">
+                                <img
+                                    src="/intermediate.jpg"
+                                    alt="Intermediate Mode"
+                                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                                />
                             </div>
-                            <div className="text-center">
-                                <h3 className="text-gray-400 font-bold text-2xl mb-1">Coming Soon</h3>
-                                <p className="text-sm text-gray-400">New mode in development</p>
+                            <div className="flex flex-col items-center gap-2">
+                                <h3 className="text-amber-600 font-bold text-2xl group-hover:text-amber-700 transition-colors">
+                                    Intermediate
+                                </h3>
+                                <p className="text-sm text-center text-gray-600 font-medium">
+                                    Mniej znane języki. Wymaga skupienia.
+                                </p>
                             </div>
-                        </div>
+                        </Link>
 
-                        {/* Coming Soon Mode 2 */}
-                        <div className="bg-white border-4 border-gray-300 rounded-3xl p-8 flex flex-col items-center gap-6 shadow-lg opacity-60 cursor-not-allowed">
-                            <div className="w-32 h-32 bg-gray-100 rounded-full flex items-center justify-center border-4 border-gray-200">
-                                <span className="text-7xl text-gray-400">?</span>
+                        {/* Expert Mode */}
+                        <Link
+                            href="/game?level=expert"
+                            className="bg-white border-4 border-purple-400 rounded-3xl p-8 flex flex-col items-center gap-6 hover:scale-105 hover:shadow-2xl transition-all duration-300 shadow-lg group overflow-hidden"
+                        >
+                            <div className="w-60 h-60 flex items-center justify-center overflow-hidden rounded-2xl">
+                                <img
+                                    src="/expert.jpg"
+                                    alt="Expert Mode"
+                                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                                />
                             </div>
-                            <div className="text-center">
-                                <h3 className="text-gray-400 font-bold text-2xl mb-1">Coming Soon</h3>
-                                <p className="text-sm text-gray-400">New mode in development</p>
+                            <div className="flex flex-col items-center gap-2">
+                                <h3 className="text-purple-600 font-bold text-2xl group-hover:text-purple-700 transition-colors">
+                                    Expert
+                                </h3>
+                                <p className="text-sm text-center text-gray-600 font-medium">
+                                    Tylko dla poliglotów. Egzotyczne alfabety.
+                                </p>
                             </div>
-                        </div>
+                        </Link>
                     </div>
                 </div>
 

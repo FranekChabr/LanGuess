@@ -33,13 +33,25 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 
                 // Validate email format
                 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (email.length > 255) {
+                    throw new Error('Email jest zbyt długi (maks. 255 znaków)');
+                }
                 if (!emailRegex.test(email)) {
                     throw new Error('Nieprawidłowy format email');
                 }
 
-                // Validate password length
-                if (password.length < 6) {
-                    throw new Error('Hasło musi mieć minimum 6 znaków');
+                // Validate password
+                if (password.length < 8) {
+                    throw new Error('Hasło musi mieć minimum 8 znaków');
+                }
+                if (!/[A-Z]/.test(password)) {
+                    throw new Error('Hasło musi zawierać co najmniej jedną wielką literę');
+                }
+                if (!/\d/.test(password)) {
+                    throw new Error('Hasło musi zawierać co najmniej jedną cyfrę');
+                }
+                if (!/[!@#$%^&*(),.?":{}|<>]/.test(password)) {
+                    throw new Error('Hasło musi zawierać co najmniej jeden znak specjalny');
                 }
 
                 // Find user by email
@@ -67,15 +79,22 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         }),
     ],
     callbacks: {
-        jwt({ token, user }) {
+        async jwt({ token, user, trigger, session }) {
             if (user) {
                 token.id = user.id;
+            }
+            if (trigger === "update" && session?.user) {
+                token.name = session.user.name;
+                token.picture = session.user.image;
             }
             return token;
         },
         session({ session, token }) {
             if (token && session.user) {
                 session.user.id = token.id as string;
+                // Ensure session gets the latest data from token
+                session.user.name = token.name;
+                session.user.image = token.picture;
             }
             return session;
         },
