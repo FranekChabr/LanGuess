@@ -242,7 +242,10 @@ export class QuestionService {
                 throw new Error(`Invalid response from n8n webhook`);
             }
 
-            return parsed.data;
+            return {
+                ...parsed.data,
+                id: parsed.data.id ?? 0,
+            };
         } catch (error) {
             clearTimeout(timeoutId);
             if (error instanceof Error && error.name === 'AbortError') {
