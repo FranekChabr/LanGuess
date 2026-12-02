@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useMemo, useCallback, useRef } from 'react';
+import { Suspense, useEffect, useState, useMemo, useCallback, useRef } from 'react';
 import { useSession } from 'next-auth/react';
 import { SidebarBackground } from '@/components/SidebarBackground';
 import { Button } from '@/components/Button';
@@ -60,7 +60,7 @@ const POINTS_PER_ANSWER = {
     expert: 40,
 };
 
-export default function GamePage() {
+function GameContent() {
     const { data: session } = useSession();
     const router = useRouter();
     const searchParams = useSearchParams();
@@ -828,5 +828,13 @@ export default function GamePage() {
 
             {Sidebar}
         </div>
+    );
+}
+
+export default function GamePage() {
+    return (
+        <Suspense fallback={<div className="min-h-screen bg-[#f9f6f0]" />}>
+            <GameContent />
+        </Suspense>
     );
 }
