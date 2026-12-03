@@ -165,7 +165,7 @@ export default function WelcomePage() {
               delay: b.delay + 0.3,
             },
           }}
-          className={`absolute ${b.pos} px-5 py-3 sm:px-6 sm:py-[14px] text-[22px] sm:text-[26px] shadow-[0_14px_30px_rgba(0,0,0,0.3)] select-none pointer-events-none ${b.fontClass}`}
+          className={`absolute ${b.pos} px-4 py-2 sm:px-6 sm:py-[14px] text-[18px] sm:text-[26px] shadow-[0_14px_30px_rgba(0,0,0,0.3)] select-none pointer-events-none ${b.fontClass}`}
           style={{
             backgroundColor: b.bg,
             color: b.fg,
@@ -181,14 +181,14 @@ export default function WelcomePage() {
         initial={{ opacity: 0, y: 18, scale: 0.96 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.45, ease: 'easeOut' }}
-        className="relative z-10 w-full max-w-[440px] flex flex-col items-center text-center gap-5 px-8 pb-8 pt-4 rounded-[32px] bg-[#F5F9EE] shadow-[0_36px_90px_rgba(0,0,0,0.45)]"
+        className="relative z-10 w-full max-w-[440px] flex flex-col items-center text-center gap-4 sm:gap-5 px-6 pb-7 pt-3 sm:px-8 sm:pb-8 sm:pt-4 rounded-[26px] sm:rounded-[32px] bg-[#F5F9EE] shadow-[0_36px_90px_rgba(0,0,0,0.45)]"
       >
         <motion.img
           src="/redesign/logo.png"
           alt="LanGuess Logo"
           animate={{ y: [0, -6, 0] }}
           transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
-          className="w-[128px] h-[128px] -mt-[64px] block object-contain drop-shadow-[0_12px_20px_rgba(31,46,16,0.3)]"
+          className="w-[96px] h-[96px] -mt-[48px] sm:w-[128px] sm:h-[128px] sm:-mt-[64px] block object-contain drop-shadow-[0_12px_20px_rgba(31,46,16,0.3)]"
         />
 
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#E4F2CC] text-[#2C4417] text-xs font-bold tracking-[0.14em] uppercase">

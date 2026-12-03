@@ -117,7 +117,7 @@ export default function LoginPage() {
     <div className="flex flex-wrap min-h-screen bg-[#F5F9EE] font-sans text-[#1F2E10]">
       {/* LEFT: brand panel */}
       <div
-        className="flex-[1_1_520px] min-w-0 min-h-[420px] lg:min-h-[900px] relative overflow-hidden"
+        className="flex-[1_1_520px] min-w-0 min-h-[210px] sm:min-h-[380px] lg:min-h-[900px] relative overflow-hidden"
         style={{ background: 'linear-gradient(160deg, #3A5A1E 0%, #233812 100%)' }}
       >
         <TileWall
@@ -144,27 +144,27 @@ export default function LoginPage() {
           initial={{ opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.35, ease: 'easeOut' }}
-          className="absolute inset-0 flex flex-col items-center justify-center gap-[22px] p-8 sm:p-12 text-center"
+          className="absolute inset-0 flex flex-col items-center justify-center gap-3 sm:gap-[22px] p-5 sm:p-12 text-center"
         >
           <img
             src="/redesign/logo.png"
             alt="LanGuess Logo"
-            className="w-[140px] h-[140px] sm:w-[184px] sm:h-[184px] block object-contain drop-shadow-[0_18px_30px_rgba(0,0,0,0.4)]"
+            className="w-[82px] h-[82px] sm:w-[140px] sm:h-[140px] lg:w-[184px] lg:h-[184px] block object-contain drop-shadow-[0_18px_30px_rgba(0,0,0,0.4)]"
           />
-          <div className="inline-flex items-center px-[26px] py-[10px] rounded-full bg-[#F5F9EE] font-display font-extrabold text-[28px] tracking-[-0.02em] text-[#1F2E10]">
+          <div className="inline-flex items-center px-5 py-1.5 sm:px-[26px] sm:py-[10px] rounded-full bg-[#F5F9EE] font-display font-extrabold text-[20px] sm:text-[28px] tracking-[-0.02em] text-[#1F2E10]">
             LanGuess
           </div>
-          <h2 className="mt-3 mb-0 max-w-[400px] font-display font-extrabold text-[32px] sm:text-[40px] leading-[1.08] tracking-[-0.02em] text-[#F5F9EE]">
+          <h2 className="mt-1 sm:mt-3 mb-0 max-w-[400px] font-display font-extrabold text-[22px] sm:text-[32px] lg:text-[40px] leading-[1.12] sm:leading-[1.08] tracking-[-0.02em] text-[#F5F9EE]">
             Wracasz do gry. Twoje wyniki czekają.
           </h2>
-          <p className="m-0 max-w-[360px] text-[17px] leading-[1.55] text-[#D6E6BC]">
+          <p className="hidden sm:block m-0 max-w-[360px] text-[17px] leading-[1.55] text-[#D6E6BC]">
             Zapisuj postępy i sprawdzaj, jak rośnie Twoja znajomość języków.
           </p>
         </motion.div>
       </div>
 
       {/* RIGHT: form */}
-      <div className="flex-[1_1_560px] min-w-0 px-6 py-8 sm:px-14 sm:py-10 flex flex-col">
+      <div className="flex-[1_1_560px] min-w-0 px-4 py-5 sm:px-14 sm:py-10 flex flex-col">
         <div>
           <Link
             href="/"
@@ -187,16 +187,16 @@ export default function LoginPage() {
           </Link>
         </div>
 
-        <div className="flex-1 flex flex-col items-center justify-center gap-6 py-6">
+        <div className="flex-1 flex flex-col items-center justify-center gap-5 sm:gap-6 py-4 sm:py-6">
           <motion.form
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35, ease: 'easeOut' }}
             onSubmit={handleSubmit}
-            className="w-full max-w-[460px] p-7 sm:p-10 rounded-[30px] bg-white shadow-[0_24px_60px_rgba(31,46,16,0.12)] border border-[#E4EDD5] flex flex-col gap-[22px]"
+            className="w-full max-w-[460px] p-6 sm:p-10 rounded-[24px] sm:rounded-[30px] bg-white shadow-[0_24px_60px_rgba(31,46,16,0.12)] border border-[#E4EDD5] flex flex-col gap-4 sm:gap-[22px]"
           >
             <div className="text-center">
-              <h1 className="m-0 font-display font-extrabold text-[32px] tracking-[-0.02em]">
+              <h1 className="m-0 font-display font-extrabold text-[26px] sm:text-[32px] tracking-[-0.02em]">
                 {isRegister ? 'Dołącz do LanGuess' : 'Witaj ponownie!'}
               </h1>
               <p className="mt-2 mb-0 text-[16px] text-[#4B6A28]">
