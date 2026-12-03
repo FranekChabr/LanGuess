@@ -49,19 +49,19 @@ export default function HomePage() {
     >
       {/* SIDEBAR */}
       <aside
-        className="w-full lg:w-[300px] lg:flex-[0_0_300px] min-w-0 min-h-[340px] lg:min-h-screen relative overflow-hidden"
+        className="w-full lg:w-[300px] lg:flex-[0_0_300px] min-w-0 min-h-0 lg:min-h-screen relative overflow-hidden"
         style={{ background: 'linear-gradient(170deg, #3A5A1E 0%, #233812 100%)' }}
       >
         <TileWall columns={3} count={42} step={5} offset={1} compact />
 
-        <div className="relative z-10 h-full flex flex-col justify-between items-center px-6 pt-9 pb-7 gap-6">
-          <div className="flex flex-col items-center gap-4">
+        <div className="relative z-10 h-full flex flex-col justify-between items-center px-4 py-5 lg:px-6 lg:pt-9 lg:pb-7 gap-4 lg:gap-6">
+          <div className="flex flex-row lg:flex-col items-center gap-3 lg:gap-4">
             <img
               src="/redesign/logo.png"
               alt="LanGuess Logo"
-              className="w-[132px] h-[132px] block object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.35)]"
+              className="w-[52px] h-[52px] lg:w-[132px] lg:h-[132px] block object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.35)]"
             />
-            <div className="inline-flex items-center px-6 py-[9px] rounded-full bg-[#F5F9EE] font-display font-extrabold text-[24px] tracking-[-0.02em] text-[#1F2E10]">
+            <div className="inline-flex items-center px-4 py-1.5 lg:px-6 lg:py-[9px] rounded-full bg-[#F5F9EE] font-display font-extrabold text-[18px] lg:text-[24px] tracking-[-0.02em] text-[#1F2E10]">
               LanGuess
             </div>
           </div>
@@ -153,40 +153,42 @@ export default function HomePage() {
       </aside>
 
       {/* MAIN */}
-      <main className="flex-[1_1_640px] min-w-0 px-6 py-10 sm:px-12 lg:px-16 lg:pt-16 lg:pb-12 flex flex-col gap-11">
-        <div className="flex flex-col gap-3">
-          <h1 className="m-0 font-display font-extrabold text-4xl sm:text-[54px] leading-[1.05] tracking-[-0.025em] text-[#1F2E10]">
+      <main className="flex-[1_1_640px] min-w-0 px-4 py-5 sm:px-12 lg:px-16 lg:pt-16 lg:pb-12 flex flex-col gap-5 sm:gap-11">
+        <div className="flex flex-col gap-1.5 sm:gap-3">
+          <h1 className="m-0 font-display font-extrabold text-[28px] sm:text-[54px] leading-[1.06] sm:leading-[1.05] tracking-[-0.025em] text-[#1F2E10]">
             Wybierz tryb gry
           </h1>
-          <p className="m-0 text-[19px] text-[#3F5A20]">
+          <p className="m-0 text-[15px] sm:text-[19px] text-[#3F5A20]">
             Testuj swoją znajomość języków
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-6">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-6">
           {/* Noob */}
           <Link
             href="/game?level=easy"
-            className="flex-[1_1_260px] min-w-0 flex flex-col items-center gap-[14px] px-6 pt-8 pb-7 rounded-[30px] bg-white border-[3px] border-[#8CC63F] shadow-[0_18px_40px_rgba(111,163,42,0.18)] hover:-translate-y-1 transition-transform group"
+            className="sm:flex-[1_1_260px] min-w-0 flex flex-row sm:flex-col items-center gap-3.5 sm:gap-[14px] p-3.5 sm:px-6 sm:pt-8 sm:pb-7 rounded-[22px] sm:rounded-[30px] bg-white border-[3px] border-[#8CC63F] shadow-[0_12px_28px_rgba(111,163,42,0.16)] sm:shadow-[0_18px_40px_rgba(111,163,42,0.18)] hover:-translate-y-1 transition-transform group"
           >
             <img
               src="/redesign/noob.jpg"
               alt="Tryb Noob"
-              className="w-[176px] h-[176px] rounded-full object-cover block bg-[#EEF7DD] border-4 border-[#EEF7DD] group-hover:scale-105 transition-transform"
+              className="w-[68px] h-[68px] sm:w-[176px] sm:h-[176px] rounded-full object-cover block bg-[#EEF7DD] border-2 sm:border-4 border-[#EEF7DD] group-hover:scale-105 transition-transform shrink-0"
             />
-            <div className="flex gap-[5px]" aria-hidden="true">
-              <span className="w-[26px] h-2 rounded-full bg-[#8CC63F]" />
-              <span className="w-[26px] h-2 rounded-full bg-[#E4EDD5]" />
-              <span className="w-[26px] h-2 rounded-full bg-[#E4EDD5]" />
+            <div className="flex-1 min-w-0 flex flex-col items-start sm:items-center gap-1 sm:gap-[14px]">
+              <div className="flex gap-1 sm:gap-[5px]" aria-hidden="true">
+                <span className="w-4 sm:w-[26px] h-1.5 sm:h-2 rounded-full bg-[#8CC63F]" />
+                <span className="w-4 sm:w-[26px] h-1.5 sm:h-2 rounded-full bg-[#E4EDD5]" />
+                <span className="w-4 sm:w-[26px] h-1.5 sm:h-2 rounded-full bg-[#E4EDD5]" />
+              </div>
+              <div className="font-display font-extrabold text-[21px] sm:text-[32px] leading-tight tracking-[-0.02em] text-[#3F6B10]">
+                Noob
+              </div>
+              <div className="text-left sm:text-center text-[13px] sm:text-[16px] leading-[1.35] sm:leading-[1.5] text-[#2F3F1F] sm:max-w-[240px]">
+                Podstawowe zdania. Dobre na rozgrzewkę.
+              </div>
             </div>
-            <div className="font-display font-extrabold text-[32px] tracking-[-0.02em] text-[#3F6B10]">
-              Noob
-            </div>
-            <div className="text-center text-[16px] leading-[1.5] text-[#2F3F1F] max-w-[240px]">
-              Podstawowe zdania. Dobre na rozgrzewkę.
-            </div>
-            <div className="mt-auto inline-flex items-center gap-2.5 h-12 px-6 rounded-full bg-[#8CC63F] text-[#1F2E10] font-bold text-[16px] group-hover:bg-[#7DB832] transition-colors">
-              Zagraj
+            <div className="sm:mt-auto inline-flex items-center justify-center gap-2.5 w-10 h-10 sm:w-auto sm:h-12 sm:px-6 rounded-full bg-[#8CC63F] text-[#1F2E10] font-bold text-[16px] group-hover:bg-[#7DB832] transition-colors shrink-0">
+              <span className="hidden sm:inline">Zagraj</span>
               <svg
                 width="18"
                 height="18"
@@ -206,26 +208,28 @@ export default function HomePage() {
           {/* Intermediate */}
           <Link
             href="/game?level=intermediate"
-            className="flex-[1_1_260px] min-w-0 flex flex-col items-center gap-[14px] px-6 pt-8 pb-7 rounded-[30px] bg-white border-[3px] border-[#F2B01E] shadow-[0_18px_40px_rgba(242,176,30,0.2)] hover:-translate-y-1 transition-transform group"
+            className="sm:flex-[1_1_260px] min-w-0 flex flex-row sm:flex-col items-center gap-3.5 sm:gap-[14px] p-3.5 sm:px-6 sm:pt-8 sm:pb-7 rounded-[22px] sm:rounded-[30px] bg-white border-[3px] border-[#F2B01E] shadow-[0_12px_28px_rgba(242,176,30,0.18)] sm:shadow-[0_18px_40px_rgba(242,176,30,0.2)] hover:-translate-y-1 transition-transform group"
           >
             <img
               src="/redesign/intermediate.jpg"
               alt="Tryb Intermediate"
-              className="w-[176px] h-[176px] rounded-full object-cover block bg-[#FEF3D6] border-4 border-[#FEF3D6] group-hover:scale-105 transition-transform"
+              className="w-[68px] h-[68px] sm:w-[176px] sm:h-[176px] rounded-full object-cover block bg-[#FEF3D6] border-2 sm:border-4 border-[#FEF3D6] group-hover:scale-105 transition-transform shrink-0"
             />
-            <div className="flex gap-[5px]" aria-hidden="true">
-              <span className="w-[26px] h-2 rounded-full bg-[#F2B01E]" />
-              <span className="w-[26px] h-2 rounded-full bg-[#F2B01E]" />
-              <span className="w-[26px] h-2 rounded-full bg-[#E4EDD5]" />
+            <div className="flex-1 min-w-0 flex flex-col items-start sm:items-center gap-1 sm:gap-[14px]">
+              <div className="flex gap-1 sm:gap-[5px]" aria-hidden="true">
+                <span className="w-4 sm:w-[26px] h-1.5 sm:h-2 rounded-full bg-[#F2B01E]" />
+                <span className="w-4 sm:w-[26px] h-1.5 sm:h-2 rounded-full bg-[#F2B01E]" />
+                <span className="w-4 sm:w-[26px] h-1.5 sm:h-2 rounded-full bg-[#E4EDD5]" />
+              </div>
+              <div className="font-display font-extrabold text-[21px] sm:text-[32px] leading-tight tracking-[-0.02em] text-[#9A5B00]">
+                Intermediate
+              </div>
+              <div className="text-left sm:text-center text-[13px] sm:text-[16px] leading-[1.35] sm:leading-[1.5] text-[#2F3F1F] sm:max-w-[240px]">
+                Mniej znane języki. Wymaga skupienia.
+              </div>
             </div>
-            <div className="font-display font-extrabold text-[32px] tracking-[-0.02em] text-[#9A5B00]">
-              Intermediate
-            </div>
-            <div className="text-center text-[16px] leading-[1.5] text-[#2F3F1F] max-w-[240px]">
-              Mniej znane języki. Wymaga skupienia.
-            </div>
-            <div className="mt-auto inline-flex items-center gap-2.5 h-12 px-6 rounded-full bg-[#F2B01E] text-[#1F2E10] font-bold text-[16px] group-hover:bg-[#E0A114] transition-colors">
-              Zagraj
+            <div className="sm:mt-auto inline-flex items-center justify-center gap-2.5 w-10 h-10 sm:w-auto sm:h-12 sm:px-6 rounded-full bg-[#F2B01E] text-[#1F2E10] font-bold text-[16px] group-hover:bg-[#E0A114] transition-colors shrink-0">
+              <span className="hidden sm:inline">Zagraj</span>
               <svg
                 width="18"
                 height="18"
@@ -245,26 +249,28 @@ export default function HomePage() {
           {/* Expert */}
           <Link
             href="/game?level=expert"
-            className="flex-[1_1_260px] min-w-0 flex flex-col items-center gap-[14px] px-6 pt-8 pb-7 rounded-[30px] bg-white border-[3px] border-[#A78BFA] shadow-[0_18px_40px_rgba(124,58,237,0.2)] hover:-translate-y-1 transition-transform group"
+            className="sm:flex-[1_1_260px] min-w-0 flex flex-row sm:flex-col items-center gap-3.5 sm:gap-[14px] p-3.5 sm:px-6 sm:pt-8 sm:pb-7 rounded-[22px] sm:rounded-[30px] bg-white border-[3px] border-[#A78BFA] shadow-[0_12px_28px_rgba(124,58,237,0.18)] sm:shadow-[0_18px_40px_rgba(124,58,237,0.2)] hover:-translate-y-1 transition-transform group"
           >
             <img
               src="/redesign/expert.jpg"
               alt="Tryb Expert"
-              className="w-[176px] h-[176px] rounded-full object-cover block bg-[#EDE9FE] border-4 border-[#EDE9FE] group-hover:scale-105 transition-transform"
+              className="w-[68px] h-[68px] sm:w-[176px] sm:h-[176px] rounded-full object-cover block bg-[#EDE9FE] border-2 sm:border-4 border-[#EDE9FE] group-hover:scale-105 transition-transform shrink-0"
             />
-            <div className="flex gap-[5px]" aria-hidden="true">
-              <span className="w-[26px] h-2 rounded-full bg-[#7C3AED]" />
-              <span className="w-[26px] h-2 rounded-full bg-[#7C3AED]" />
-              <span className="w-[26px] h-2 rounded-full bg-[#7C3AED]" />
+            <div className="flex-1 min-w-0 flex flex-col items-start sm:items-center gap-1 sm:gap-[14px]">
+              <div className="flex gap-1 sm:gap-[5px]" aria-hidden="true">
+                <span className="w-4 sm:w-[26px] h-1.5 sm:h-2 rounded-full bg-[#7C3AED]" />
+                <span className="w-4 sm:w-[26px] h-1.5 sm:h-2 rounded-full bg-[#7C3AED]" />
+                <span className="w-4 sm:w-[26px] h-1.5 sm:h-2 rounded-full bg-[#7C3AED]" />
+              </div>
+              <div className="font-display font-extrabold text-[21px] sm:text-[32px] leading-tight tracking-[-0.02em] text-[#6D28D9]">
+                Expert
+              </div>
+              <div className="text-left sm:text-center text-[13px] sm:text-[16px] leading-[1.35] sm:leading-[1.5] text-[#2F3F1F] sm:max-w-[240px]">
+                Tylko dla poliglotów. Egzotyczne alfabety.
+              </div>
             </div>
-            <div className="font-display font-extrabold text-[32px] tracking-[-0.02em] text-[#6D28D9]">
-              Expert
-            </div>
-            <div className="text-center text-[16px] leading-[1.5] text-[#2F3F1F] max-w-[240px]">
-              Tylko dla poliglotów. Egzotyczne alfabety.
-            </div>
-            <div className="mt-auto inline-flex items-center gap-2.5 h-12 px-6 rounded-full bg-[#7C3AED] text-white font-bold text-[16px] group-hover:bg-[#6D28D9] transition-colors">
-              Zagraj
+            <div className="sm:mt-auto inline-flex items-center justify-center gap-2.5 w-10 h-10 sm:w-auto sm:h-12 sm:px-6 rounded-full bg-[#7C3AED] text-white font-bold text-[16px] group-hover:bg-[#6D28D9] transition-colors shrink-0">
+              <span className="hidden sm:inline">Zagraj</span>
               <svg
                 width="18"
                 height="18"

@@ -136,19 +136,19 @@ export default function ProfilePage() {
     <div className="flex flex-wrap min-h-screen bg-[#F5F9EE] font-sans text-[#1F2E10]">
       {/* SIDEBAR */}
       <aside
-        className="w-full lg:w-[300px] lg:flex-[0_0_300px] min-w-0 min-h-[340px] lg:min-h-screen relative overflow-hidden"
+        className="w-full lg:w-[300px] lg:flex-[0_0_300px] min-w-0 min-h-0 lg:min-h-screen relative overflow-hidden"
         style={{ background: 'linear-gradient(170deg, #3A5A1E 0%, #233812 100%)' }}
       >
         <TileWall columns={3} count={42} step={5} offset={4} compact />
 
-        <div className="relative z-10 h-full flex flex-col justify-between items-center px-6 pt-9 pb-7 gap-6">
-          <Link href="/home" className="flex flex-col items-center gap-4 group">
+        <div className="relative z-10 h-full flex flex-col justify-between items-center px-4 py-5 lg:px-6 lg:pt-9 lg:pb-7 gap-4 lg:gap-6">
+          <Link href="/home" className="flex flex-row lg:flex-col items-center gap-3 lg:gap-4 group">
             <img
               src="/redesign/logo.png"
               alt="LanGuess Logo"
-              className="w-[132px] h-[132px] block object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.35)] group-hover:scale-105 transition-transform"
+              className="w-[52px] h-[52px] lg:w-[132px] lg:h-[132px] block object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.35)] group-hover:scale-105 transition-transform"
             />
-            <div className="inline-flex items-center px-6 py-[9px] rounded-full bg-[#F5F9EE] font-display font-extrabold text-[24px] tracking-[-0.02em] text-[#1F2E10]">
+            <div className="inline-flex items-center px-4 py-1.5 lg:px-6 lg:py-[9px] rounded-full bg-[#F5F9EE] font-display font-extrabold text-[18px] lg:text-[24px] tracking-[-0.02em] text-[#1F2E10]">
               LanGuess
             </div>
           </Link>
@@ -174,17 +174,17 @@ export default function ProfilePage() {
       </aside>
 
       {/* MAIN */}
-      <main className="flex-[1_1_640px] min-w-0 px-6 py-10 sm:px-12 lg:px-16 lg:py-12 flex flex-col gap-9">
-        <div className="flex flex-wrap gap-4 items-center justify-between">
-          <div className="flex items-center gap-[18px]">
+      <main className="flex-[1_1_640px] min-w-0 px-4 py-6 sm:px-12 lg:px-16 lg:py-12 flex flex-col gap-6 sm:gap-9">
+        <div className="flex flex-wrap gap-3 sm:gap-4 items-center justify-between">
+          <div className="flex items-center gap-3 sm:gap-[18px]">
             <Link
               href="/home"
               aria-label="Wróć do wyboru trybu"
-              className="w-12 h-12 rounded-[16px] bg-white border-2 border-[#DDE8CC] flex items-center justify-center hover:border-[#8CC63F] transition-colors"
+              className="w-10 h-10 sm:w-12 sm:h-12 rounded-[14px] sm:rounded-[16px] bg-white border-2 border-[#DDE8CC] flex items-center justify-center hover:border-[#8CC63F] transition-colors shrink-0"
             >
               <svg
-                width="22"
-                height="22"
+                width="20"
+                height="20"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="#1F2E10"
@@ -196,7 +196,7 @@ export default function ProfilePage() {
                 <path d="M19 12H5M11 6l-6 6 6 6" />
               </svg>
             </Link>
-            <h1 className="m-0 font-display font-extrabold text-3xl sm:text-[42px] tracking-[-0.025em] text-[#1F2E10]">
+            <h1 className="m-0 font-display font-extrabold text-[26px] sm:text-[42px] tracking-[-0.025em] text-[#1F2E10]">
               Edytuj profil
             </h1>
           </div>
@@ -204,7 +204,7 @@ export default function ProfilePage() {
           <button
             type="button"
             onClick={() => signOut({ callbackUrl: '/' })}
-            className="inline-flex items-center gap-2.5 h-12 px-6 rounded-full border-2 border-[#C2381B] text-[#A82E14] text-[15px] font-bold bg-white hover:bg-[#FDE8E1] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 h-10 px-4 text-[13px] sm:h-12 sm:px-6 sm:text-[15px] rounded-full border-2 border-[#C2381B] text-[#A82E14] font-bold bg-white hover:bg-[#FDE8E1] transition-colors cursor-pointer"
           >
             <svg
               width="18"
@@ -224,10 +224,10 @@ export default function ProfilePage() {
         </div>
 
         {/* PROFILE CARD */}
-        <div className="flex flex-wrap rounded-[32px] bg-white border border-[#E4EDD5] shadow-[0_24px_60px_rgba(31,46,16,0.1)] overflow-hidden">
-          <div className="flex-[1_1_400px] min-w-0 p-7 sm:p-10 flex flex-col items-center gap-[22px]">
+        <div className="flex flex-wrap rounded-[24px] sm:rounded-[32px] bg-white border border-[#E4EDD5] shadow-[0_24px_60px_rgba(31,46,16,0.1)] overflow-hidden">
+          <div className="flex-[1_1_400px] min-w-0 p-5 sm:p-10 flex flex-col items-center gap-5 sm:gap-[22px]">
             <div className="p-1.5 rounded-full bg-[#8CC63F]">
-              <div className="w-[168px] h-[168px] rounded-full border-[5px] border-white overflow-hidden bg-[#EEF7DD]">
+              <div className="w-[128px] h-[128px] sm:w-[168px] sm:h-[168px] rounded-full border-[5px] border-white overflow-hidden bg-[#EEF7DD]">
                 <img
                   src={selectedAvatar || LOCAL_AVATARS[0]}
                   alt="Aktualny awatar"
@@ -310,11 +310,11 @@ export default function ProfilePage() {
             )}
           </div>
 
-          <div className="flex-[1_1_440px] min-w-0 p-7 sm:p-10 bg-[#F8FBF2] border-t lg:border-t-0 lg:border-l border-[#E4EDD5] flex flex-col gap-[22px]">
-            <div className="font-display font-extrabold text-[22px] tracking-[-0.01em]">
+          <div className="flex-[1_1_440px] min-w-0 p-5 sm:p-10 bg-[#F8FBF2] border-t lg:border-t-0 lg:border-l border-[#E4EDD5] flex flex-col gap-5 sm:gap-[22px]">
+            <div className="font-display font-extrabold text-[20px] sm:text-[22px] tracking-[-0.01em]">
               Wybierz nowy awatar
             </div>
-            <div className="grid grid-cols-4 sm:grid-cols-5 gap-4">
+            <div className="grid grid-cols-4 sm:grid-cols-5 gap-3 sm:gap-4">
               {LOCAL_AVATARS.map((url, index) => {
                 const isSelected = selectedAvatar === url;
                 return (
