@@ -17,7 +17,19 @@ export default {
         accent: '#8BC34A',
       },
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        display: ['"Bricolage Grotesque"', 'Inter', 'sans-serif'],
+        scripts: [
+          '"Noto Sans JP"',
+          '"Noto Sans KR"',
+          '"Noto Sans SC"',
+          '"Noto Sans Arabic"',
+          '"Noto Sans Devanagari"',
+          '"Noto Sans Hebrew"',
+          '"Bricolage Grotesque"',
+          'Inter',
+          'sans-serif',
+        ],
       },
       borderRadius: {
         '4xl': '2rem',
