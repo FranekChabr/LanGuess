@@ -108,6 +108,49 @@ function GameContent() {
 
   const clickAudioRef = useRef<HTMLAudioElement | null>(null);
   const winAudioRef = useRef<HTMLAudioElement | null>(null);
+  const audioCtxRef = useRef<AudioContext | null>(null);
+
+  const playWrongSound = useCallback(() => {
+    if (typeof window === 'undefined') return;
+    try {
+      const AudioCtx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      if (!AudioCtx) return;
+      if (!audioCtxRef.current) {
+        audioCtxRef.current = new AudioCtx();
+      }
+      const ctx = audioCtxRef.current;
+      if (ctx.state === 'suspended') {
+        ctx.resume().catch(() => {});
+      }
+
+      const now = ctx.currentTime;
+
+      const playTone = (startFreq: number, endFreq: number, start: number, duration: number, peak: number) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(startFreq, start);
+        osc.frequency.exponentialRampToValueAtTime(endFreq, start + duration);
+
+        gain.gain.setValueAtTime(0.001, start);
+        gain.gain.exponentialRampToValueAtTime(peak, start + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + duration);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + duration + 0.02);
+      };
+
+      // Soft two-note cartoon/fairytale "boop-boop"
+      playTone(392, 330, now, 0.12, 0.14);
+      playTone(311, 247, now + 0.11, 0.24, 0.12);
+    } catch {
+      // ignore audio context errors
+    }
+  }, []);
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -287,6 +330,7 @@ function GameContent() {
     setShowResult(true);
     setIsCorrect(false);
     setWrongMessage(pickWrongMessage(question.correctLanguageName));
+    playWrongSound();
 
     const updatedState: GameState = {
       ...gameState,
@@ -319,6 +363,7 @@ function GameContent() {
     setIsCorrect(correct);
     if (!correct) {
       setWrongMessage(pickWrongMessage(question.correctLanguageName));
+      playWrongSound();
     }
 
     const scoreToAdd = correct ? POINTS_PER_ANSWER[gameState.difficulty] : 0;
@@ -362,6 +407,7 @@ function GameContent() {
     setIsCorrect(correct);
     if (!correct) {
       setWrongMessage(pickWrongMessage(question.correctLanguageName));
+      playWrongSound();
     }
 
     const scoreToAdd = correct ? POINTS_PER_ANSWER[gameState.difficulty] : 0;
