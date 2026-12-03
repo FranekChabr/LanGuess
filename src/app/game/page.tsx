@@ -434,7 +434,7 @@ function GameContent() {
 
   const TopBand = (
     <div
-      className="relative h-[270px] overflow-hidden flex-none"
+      className="relative h-[205px] sm:h-[270px] overflow-hidden flex-none"
       style={{ background: 'linear-gradient(160deg, #3A5A1E 0%, #233812 100%)' }}
     >
       <TileWall
@@ -453,14 +453,14 @@ function GameContent() {
         }}
       />
 
-      <div className="relative z-10 flex flex-wrap gap-3 items-center justify-between px-5 sm:px-10 py-7">
+      <div className="relative z-10 flex gap-2 sm:gap-3 items-center justify-between px-4 py-4 sm:px-10 sm:py-7">
         <Link
           href="/home"
-          className="inline-flex items-center gap-2.5 h-[46px] px-5 rounded-full border-2 border-[#F5F9EE]/55 text-[#F5F9EE] text-[15px] font-bold hover:bg-white/10 transition-colors"
+          className="inline-flex items-center gap-2 h-[38px] px-3.5 text-[13px] sm:h-[46px] sm:px-5 sm:text-[15px] rounded-full border-2 border-[#F5F9EE]/55 text-[#F5F9EE] font-bold hover:bg-white/10 transition-colors shrink-0"
         >
           <svg
-            width="16"
-            height="16"
+            width="15"
+            height="15"
             viewBox="0 0 24 24"
             fill="none"
             stroke="#F5F9EE"
@@ -473,18 +473,18 @@ function GameContent() {
           Wyjdź
         </Link>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           <img
             src="/redesign/logo.png"
             alt="LanGuess Logo"
-            className="w-[46px] h-[46px] block object-contain"
+            className="w-8 h-8 sm:w-[46px] sm:h-[46px] block object-contain"
           />
-          <span className="font-display font-extrabold text-[24px] tracking-[-0.02em] text-[#F5F9EE]">
+          <span className="hidden sm:inline font-display font-extrabold text-[24px] tracking-[-0.02em] text-[#F5F9EE]">
             LanGuess
           </span>
         </div>
 
-        <div className="inline-flex items-center h-[46px] px-[22px] rounded-full bg-[#F5F9EE] text-[#1F2E10] text-[15px] font-bold">
+        <div className="inline-flex items-center h-[38px] px-3.5 text-[13px] sm:h-[46px] sm:px-[22px] sm:text-[15px] rounded-full bg-[#F5F9EE] text-[#1F2E10] font-bold shrink-0">
           {gamePhase === 'summary'
             ? 'Podsumowanie'
             : `Zdanie ${gameState.currentQuestion} / ${gameState.totalQuestions}`}
@@ -494,7 +494,7 @@ function GameContent() {
       {/* Progress dashes */}
       <div
         aria-hidden="true"
-        className="relative z-10 flex justify-center gap-2 px-6 mt-1"
+        className="relative z-10 flex justify-center gap-1.5 sm:gap-2 px-4 sm:px-6 mt-1"
       >
         {Array.from({ length: gameState.totalQuestions }, (_, i) => {
           const active =
@@ -517,12 +517,12 @@ function GameContent() {
       <div className="min-h-screen bg-[#F5F9EE] font-sans text-[#1F2E10] flex flex-col">
         {TopBand}
 
-        <div className="w-full max-w-[780px] -mt-[104px] mx-auto px-4 sm:px-6 pb-14 relative z-10">
+        <div className="w-full max-w-[780px] -mt-[82px] sm:-mt-[104px] mx-auto px-3 sm:px-6 pb-10 sm:pb-14 relative z-10">
           <motion.div
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.45 }}
-            className="p-7 sm:p-10 rounded-[34px] bg-white shadow-[0_30px_80px_rgba(31,46,16,0.18)] border border-[#E4EDD5] flex flex-col gap-7"
+            className="p-5 sm:p-10 rounded-[26px] sm:rounded-[34px] bg-white shadow-[0_30px_80px_rgba(31,46,16,0.18)] border border-[#E4EDD5] flex flex-col gap-5 sm:gap-7"
           >
             <div className="text-center">
               <div className="w-[72px] h-[72px] mx-auto mb-4 rounded-[22px] bg-[#8CC63F] flex items-center justify-center">
@@ -636,7 +636,7 @@ function GameContent() {
       {TopBand}
 
       {/* QUESTION CARD */}
-      <div className="w-full max-w-[960px] -mt-[104px] mx-auto px-4 sm:px-6 pb-14 relative z-10">
+      <div className="w-full max-w-[960px] -mt-[82px] sm:-mt-[104px] mx-auto px-3 sm:px-6 pb-10 sm:pb-14 relative z-10">
         <AnimatePresence mode="wait">
           {gamePhase === 'transition' ? (
             <motion.div
@@ -644,7 +644,7 @@ function GameContent() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="p-16 rounded-[34px] bg-white shadow-[0_30px_80px_rgba(31,46,16,0.18)] border border-[#E4EDD5] flex items-center justify-center"
+              className="p-16 rounded-[26px] sm:rounded-[34px] bg-white shadow-[0_30px_80px_rgba(31,46,16,0.18)] border border-[#E4EDD5] flex items-center justify-center"
             >
               <motion.div
                 animate={{ rotate: 360 }}
@@ -659,15 +659,15 @@ function GameContent() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -16 }}
               transition={{ duration: 0.3 }}
-              className="p-6 sm:p-8 rounded-[34px] bg-white shadow-[0_30px_80px_rgba(31,46,16,0.18)] border border-[#E4EDD5] flex flex-col gap-5"
+              className="p-4 sm:p-8 rounded-[26px] sm:rounded-[34px] bg-white shadow-[0_30px_80px_rgba(31,46,16,0.18)] border border-[#E4EDD5] flex flex-col gap-4 sm:gap-5"
             >
               {/* Score + Timer row */}
-              <div className="flex flex-wrap gap-4 items-center">
-                <div className="flex items-center gap-3 py-2.5 pl-3 pr-5 rounded-[20px] bg-[#EEF7DD] border border-[#D9EBB8]">
-                  <div className="w-10 h-10 rounded-full bg-[#8CC63F] flex items-center justify-center shrink-0">
+              <div className="flex flex-nowrap sm:flex-wrap gap-2.5 sm:gap-4 items-center">
+                <div className="flex items-center gap-2.5 sm:gap-3 py-2 pl-2.5 pr-3.5 sm:py-2.5 sm:pl-3 sm:pr-5 rounded-[16px] sm:rounded-[20px] bg-[#EEF7DD] border border-[#D9EBB8] shrink-0">
+                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#8CC63F] flex items-center justify-center shrink-0">
                     <svg
-                      width="20"
-                      height="20"
+                      width="18"
+                      height="18"
                       viewBox="0 0 24 24"
                       fill="#1F2E10"
                       aria-hidden="true"
@@ -676,16 +676,16 @@ function GameContent() {
                     </svg>
                   </div>
                   <div>
-                    <div className="text-[11px] font-bold tracking-[0.14em] text-[#4B6A28]">
+                    <div className="text-[10px] sm:text-[11px] font-bold tracking-[0.14em] text-[#4B6A28]">
                       WYNIK
                     </div>
-                    <div className="font-display font-extrabold text-[26px] leading-none mt-0.5">
+                    <div className="font-display font-extrabold text-[20px] sm:text-[26px] leading-none mt-0.5">
                       {gameState.score}
                     </div>
                   </div>
                 </div>
 
-                <div className="flex-[1_1_280px] relative h-[56px] rounded-full bg-[#E8F0DA] overflow-hidden">
+                <div className="flex-1 min-w-0 sm:flex-[1_1_280px] relative h-[48px] sm:h-[56px] rounded-full bg-[#E8F0DA] overflow-hidden">
                   <div
                     className={`h-full rounded-full ${
                       showResult ? '' : 'transition-all duration-1000 ease-linear'
@@ -695,10 +695,10 @@ function GameContent() {
                       backgroundColor: timeColor,
                     }}
                   />
-                  <div className="absolute inset-0 flex items-center justify-center gap-2 font-extrabold text-[17px] text-[#1F2E10]">
+                  <div className="absolute inset-0 flex items-center justify-center gap-1.5 sm:gap-2 font-extrabold text-[15px] sm:text-[17px] text-[#1F2E10]">
                     <svg
-                      width="18"
-                      height="18"
+                      width="17"
+                      height="17"
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="#1F2E10"
@@ -715,18 +715,18 @@ function GameContent() {
                 </div>
               </div>
 
-              <div className="text-center text-[13px] font-bold tracking-[0.2em] text-[#4B6A28] mt-3">
+              <div className="text-center text-[12px] sm:text-[13px] font-bold tracking-[0.2em] text-[#4B6A28] mt-1 sm:mt-3">
                 JAKI TO JĘZYK?
               </div>
 
               {loading ? (
-                <div className="text-center py-10 text-2xl font-bold text-[#4B6A28]/60 animate-pulse">
+                <div className="text-center py-8 sm:py-10 text-xl sm:text-2xl font-bold text-[#4B6A28]/60 animate-pulse">
                   Ładowanie...
                 </div>
               ) : (
                 <div
                   dir="auto"
-                  className="text-center font-scripts font-bold text-3xl sm:text-[42px] leading-[1.55] text-[#1F2E10] py-3 px-2 pb-5"
+                  className="text-center font-scripts font-bold text-[24px] sm:text-[42px] leading-[1.45] sm:leading-[1.55] text-[#1F2E10] py-2 px-1 pb-3 sm:py-3 sm:px-2 sm:pb-5"
                 >
                   {question?.sentence}
                 </div>
@@ -833,7 +833,7 @@ function GameContent() {
                   )}
                 </div>
               ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
                   {question?.options.map((option, index) => {
                     const isRight = showResult && option.code === question.correctLanguageCode;
                     const isWrongPick =
@@ -858,12 +858,12 @@ function GameContent() {
                         type="button"
                         disabled={showResult}
                         onClick={() => handleAnswerClick(option.code)}
-                        className={`flex items-center gap-4 w-full min-h-[80px] px-[22px] rounded-[22px] text-left border-2 text-[20px] sm:text-[21px] font-bold transition-all cursor-pointer disabled:cursor-default ${cardClasses} ${
+                        className={`flex items-center gap-3.5 sm:gap-4 w-full min-h-[62px] sm:min-h-[80px] px-4 sm:px-[22px] rounded-[18px] sm:rounded-[22px] text-left border-2 text-[17px] sm:text-[21px] font-bold transition-all cursor-pointer disabled:cursor-default ${cardClasses} ${
                           dimmed ? 'opacity-55' : 'opacity-100'
                         }`}
                       >
                         <span
-                          className={`flex-none w-[42px] h-[42px] rounded-[13px] text-[17px] font-extrabold flex items-center justify-center ${tileClasses}`}
+                          className={`flex-none w-9 h-9 sm:w-[42px] sm:h-[42px] rounded-[11px] sm:rounded-[13px] text-[15px] sm:text-[17px] font-extrabold flex items-center justify-center ${tileClasses}`}
                         >
                           {String.fromCharCode(65 + index)}
                         </span>
@@ -906,13 +906,13 @@ function GameContent() {
               {/* Feedback banner */}
               {showResult && question && (
                 <div
-                  className={`flex flex-wrap gap-3.5 items-center justify-between px-5 py-4 rounded-[20px] ${
+                  className={`flex flex-col sm:flex-row gap-3 sm:gap-3.5 items-stretch sm:items-center justify-between text-center sm:text-left px-4 py-3.5 sm:px-5 sm:py-4 rounded-[18px] sm:rounded-[20px] ${
                     isCorrect
                       ? 'bg-[#E4F2CC] text-[#2C4417]'
                       : 'bg-[#FDE8E1] text-[#7A2410]'
                   }`}
                 >
-                  <div className="font-bold text-[17px]">
+                  <div className="font-bold text-[15px] sm:text-[17px]">
                     {isCorrect
                       ? `Dobrze! To był ${question.correctLanguageName}. +${POINTS_PER_ANSWER[gameState.difficulty]} pkt`
                       : wrongMessage}
@@ -920,7 +920,7 @@ function GameContent() {
                   <button
                     type="button"
                     onClick={() => moveToNextQuestion()}
-                    className="inline-flex items-center gap-2.5 h-12 px-6 rounded-full bg-[#1F2E10] text-[#F5F9EE] text-[16px] font-bold hover:bg-[#2C4417] transition-colors cursor-pointer"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 h-11 sm:h-12 px-6 rounded-full bg-[#1F2E10] text-[#F5F9EE] text-[15px] sm:text-[16px] font-bold hover:bg-[#2C4417] transition-colors cursor-pointer shrink-0"
                   >
                     {gameState.currentQuestion >= gameState.totalQuestions
                       ? 'Zobacz wynik'
